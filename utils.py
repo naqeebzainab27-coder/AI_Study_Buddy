@@ -81,13 +81,13 @@ def create_vector_store(chunks):
 # LLM
 # -----------------------
 
-def get_llm():
+import streamlit as st
 
+def get_llm():
     return ChatGroq(
-        groq_api_key=os.getenv("GROQ_API_KEY"),
+        groq_api_key=st.secrets["GROQ_API_KEY"],
         model_name="llama-3.3-70b-versatile"
     )
-
 
 # -----------------------
 # Ask Question
